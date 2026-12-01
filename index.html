@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para mi pequeña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido y juguetón, como un álbum hecho a mano.
+   IDEA: un scrapbook de girasoles: fotos con cinta, notas pegadas y un campo de girasoles al final.
+   PICTURE: abanico de polaroids en la portada, carrusel de recuerdos, campo de girasoles al pie.
+   COLOUR and TYPE: amarillo mantequilla #ffe27a → girasol #ffc72c, café #3a220f, verde #3f6b22, naranja #e8890c · Onest.
+   LAYOUT: portada con fotos, número grande de días, notas, carrusel, cassette, carta, campo final. */
+:root{color-scheme:light;--ink:#2e1a0a;--soft:#5e3d1c;--brown:#3a220f;--green:#3f6b22;--orange:#e8890c;--paper:#fffaf0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(#ffe27a,#ffd23f 40%,#ffc72c)}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0;font-weight:900}
+h2{font-size:clamp(32px,5vw,48px);color:var(--brown)}
+p{margin:0}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.corner{position:fixed;width:clamp(160px,26vw,300px);z-index:-1;opacity:.9;animation:turn 40s linear infinite}
+.corner.a{top:-90px;right:-90px}.corner.b{bottom:-100px;left:-100px;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.band{padding:clamp(48px,7vw,90px) max(5vw,18px);max-width:1240px;margin:auto}
+/* portada */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 18px}
+.fan{position:relative;height:clamp(220px,40vw,330px);width:min(100%,520px);margin:0 auto 26px}
+.fan figure{position:absolute;left:50%;top:0;margin:0;width:clamp(140px,24vw,200px);background:var(--paper);padding:9px 9px 26px;border-radius:3px;box-shadow:0 14px 30px rgba(110,60,0,.3);transform-origin:50% 120%}
+.fan img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.fan figure:nth-child(1){transform:translateX(-50%) rotate(-16deg) translateX(-38%)}
+.fan figure:nth-child(2){transform:translateX(-50%) rotate(16deg) translateX(38%)}
+.fan figure:nth-child(3){transform:translateX(-50%) translateY(-8px);z-index:2}
+.tape{position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(255,255,255,.55);transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero small{display:block;color:var(--green);font-weight:600;font-size:18px;margin-bottom:8px}
+.hero h1{font-size:clamp(58px,13vw,136px);color:var(--brown);letter-spacing:-.02em}
+.hero p{color:var(--soft);font-size:clamp(17px,2.2vw,21px);margin-top:14px}
+.down{display:inline-flex;align-items:center;min-height:48px;margin-top:30px;color:#fff3cf;background:var(--brown);text-decoration:none;border-radius:99px;padding:0 28px;font-weight:600}
+.down:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* contador */
+.count{text-align:center}
+.count .lead{color:var(--soft)}
+.days{font-size:clamp(72px,17vw,168px);font-weight:900;color:var(--brown);line-height:1;margin:6px 0;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{background:var(--paper);border-radius:99px;padding:8px 16px;font-weight:600;color:var(--brown);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* notas */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px;margin-top:36px}
+.note{position:relative;padding:34px 22px 26px;border-radius:4px;box-shadow:0 14px 26px rgba(110,60,0,.2);transform:rotate(var(--r))}
+.note:nth-child(1){background:#fff6d6}.note:nth-child(2){background:#ffe3b3}.note:nth-child(3){background:#e7f1cf}.note:nth-child(4){background:#fff0c2}
+.note svg{width:40px;height:40px;margin-bottom:10px}
+.note h3{font-size:22px;color:var(--brown);margin-bottom:8px}
+.note p{color:var(--soft);font-size:16px}
+/* carrusel */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.nav{display:flex;gap:10px}
+.nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--brown);color:#fff3cf;font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.track{display:flex;align-items:flex-start;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 6px 30px;margin-top:10px;scrollbar-width:thin;scrollbar-color:var(--brown) transparent}
+.slide{flex:0 0 clamp(250px,30vw,320px);scroll-snap-align:center;position:relative}
+.slide .pol{background:var(--paper);padding:12px 12px 18px;border-radius:3px;box-shadow:0 16px 30px rgba(110,60,0,.25);transform:rotate(var(--r))}
+.slide img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.slide h3{font-size:21px;color:var(--brown);margin-top:14px}
+.slide p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.slide.first .pol{aspect-ratio:auto;display:grid;place-items:center;text-align:center;min-height:clamp(330px,38vw,420px);background:var(--brown);color:#fff3cf;padding:30px 20px}
+.slide.first svg{width:110px;margin-bottom:14px}
+.slide.first time{font-weight:800;font-size:22px;color:#ffd23f}
+.slide.first h3{color:#fff3cf}.slide.first p{color:#ecd7a6}
+.pos{text-align:center;color:var(--soft);font-weight:600}
+/* cassette */
+.song{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:center}
+.tapebox{width:min(100%,340px);aspect-ratio:1.6;background:var(--brown);border-radius:16px;position:relative;box-shadow:0 18px 34px rgba(80,40,0,.35);flex:none}
+.tapebox .lbl{position:absolute;left:8%;right:8%;top:10%;height:44%;background:#fff3cf;border-radius:8px;display:grid;place-items:center;font-weight:800;color:var(--brown);font-size:clamp(16px,2.5vw,20px)}
+.tapebox .win{position:absolute;left:24%;right:24%;bottom:14%;height:26%;background:#1c1007;border-radius:40px;display:flex;justify-content:space-between;align-items:center;padding:0 7%}
+.reel{width:30%;aspect-ratio:1;border-radius:50%;border:5px dotted #ffd23f;animation:turn 3s linear infinite}
+.song .info{flex:1 1 280px;max-width:480px}
+.song small{color:var(--green);font-weight:700}
+.song p{color:var(--soft);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;color:#fff3cf;background:var(--brown)}
+.btn.alt{background:var(--paper);color:var(--brown)}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* carta */
+.letter{text-align:center}
+.env{margin:36px auto 0;width:min(100%,520px);aspect-ratio:3/2;position:relative;cursor:pointer;border:0;background:none;padding:0;display:block}
+.env .back{position:absolute;inset:0;background:#ecdcbf;border-radius:10px;box-shadow:0 18px 36px rgba(110,60,0,.25)}
+.env .front{position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,#fbf1de 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#f6e9d2 50%,transparent 50%) right/50% 100% no-repeat;z-index:3}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#e8d5b3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,opacity .5s ease .35s;z-index:4}
+.env .seal{position:absolute;left:50%;top:52%;width:66px;height:66px;margin:-33px;z-index:5;transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);opacity:0}.env.open .seal{opacity:0}
+.env:focus-visible{outline:3px solid var(--brown);outline-offset:6px;border-radius:12px}
+.hint{color:var(--soft);font-size:15px;margin-top:14px}
+.paper{max-width:640px;margin:28px auto 0;background:var(--paper);border-radius:6px;padding:clamp(26px,5vw,48px);text-align:left;box-shadow:0 24px 60px rgba(110,60,0,.3);display:none;font-size:18px;line-height:1.75;background-image:repeating-linear-gradient(transparent 0 30.5px,rgba(232,137,12,.18) 30.5px 31.5px)}
+.paper.show{display:block;animation:rise .8s ease both}
+.paper p+p{margin-top:16px}
+.paper .to{font-weight:800;font-size:26px;color:var(--orange)}
+.paper .sign{font-weight:900;font-size:24px;margin-top:26px;color:var(--brown)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* campo final */
+.end{text-align:center;padding:40px 18px 0;max-width:780px;margin:auto}
+.end h2{font-size:clamp(32px,6vw,56px)}
+.end p{color:var(--soft);font-size:clamp(17px,2.2vw,20px);margin-top:16px}
+.field{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,22px);margin-top:40px;height:clamp(200px,30vw,300px);overflow:hidden}
+.field svg{height:var(--h);flex:none;transform-origin:bottom center;animation:sway 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@media(max-width:600px){.field svg:nth-child(n+6){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:linear-gradient(#ffe27a,#ffc72c);text-align:center;transition:opacity .6s ease,visibility .6s}
+.intro.hide{opacity:0;visibility:hidden}
+.introIn{max-width:460px}
+.intro .tapebox{margin:0 auto 26px;width:min(100%,320px)}
+.intro small{color:var(--green);font-weight:700;font-size:17px}
+.intro h2{margin:6px 0 10px}
+.intro p{color:var(--soft)}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.play{margin-top:22px;min-height:56px;padding:0 34px;font-size:19px}
+.skip{display:block;margin:16px auto 0;background:none;border:0;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
+.yt{position:fixed;left:12px;bottom:12px;z-index:6;width:200px;height:200px;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(60,30,0,.35);background:#000;opacity:0;pointer-events:none;transition:opacity .4s}
+.yt.on{opacity:1;pointer-events:auto}
+.yt iframe{width:100%;height:100%;display:block}
+.music{border:0;cursor:pointer;position:fixed;right:16px;bottom:16px;z-index:6;width:52px;height:52px;border-radius:50%;background:var(--brown);color:#ffd23f;display:grid;place-items:center;font-size:24px;text-decoration:none;box-shadow:0 8px 20px rgba(60,30,0,.35)}
+.music:focus-visible,.skip:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="sf" viewBox="0 0 100 100"><g id="pt"></g><circle cx="50" cy="50" r="20" fill="#3a220f"/><circle cx="50" cy="50" r="14" fill="#5a3417"/></symbol>
+ <symbol id="stem" viewBox="0 0 100 260"><path d="M50 90 C50 150 47 210 50 260" stroke="#3f6b22" stroke-width="6" fill="none"/><path d="M49 180 C30 160 14 166 6 178 C22 192 38 192 49 180z" fill="#4f8a2a"/><path d="M51 150 C70 132 86 136 94 148 C78 160 62 160 51 150z" fill="#3f6b22"/><use href="#sf" x="0" y="0" width="100" height="100"/></symbol>
+</defs></svg>
+<svg class="corner a" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf"/></svg>
+<svg class="corner b" viewBox="0 0 100 100" aria-hidden="true"><use href="#sf"/></svg>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
+ <div class="introIn">
+  <div class="tapebox" aria-hidden="true"><div class="lbl">Te regalo · para ti</div><div class="win"><span class="reel"></span><span class="reel"></span></div></div>
+  <small>Antes de abrir tu álbum…</small>
+  <h2 id="introT">Ponle play a nuestra canción</h2>
+  <p>"Te regalo" de Carla Morrison va a sonar mientras ves el álbum.</p>
+  <button class="btn play" id="play">▶&nbsp; Dale play</button>
+  <button class="skip" id="skip">Entrar sin música</button>
+ </div>
+</div>
+<button class="music" id="music" aria-label="Pausar o reproducir nuestra canción">♪</button>
+<div class="yt" id="ytwrap"><div id="yt"></div></div>
+
+<header class="hero">
+ <div>
+  <div class="fan" aria-hidden="true">
+   <figure><span class="tape"></span><img src="img/06.jpg" alt=""></figure>
+   <figure><span class="tape"></span><img src="img/07.jpg" alt=""></figure>
+   <figure><span class="tape"></span><img src="img/03.jpg" alt=""></figure>
+  </div>
+  <small>Un álbum solo para ti</small>
+  <h1>Mi pequeña</h1>
+  <p>Nuestra historia, contada en girasoles.</p>
+  <a class="down" href="#contador">Abrir el álbum ↓</a>
+ </div>
+</header>
+
+<section class="band count" id="contador">
+ <p class="lead">Desde el 9 de marzo de 2019 llevamos</p>
+ <div class="days" id="days">0</div>
+ <p class="lead">días juntos, y contando</p>
+ <div class="chips" id="chips"></div>
+</section>
+
+<section class="band">
+ <h2>Todo lo que hemos hecho juntos</h2>
+ <div class="notes" id="notes"></div>
+</section>
+
+<section class="band" id="historia">
+ <div class="head"><h2>Nuestra historia</h2>
+  <div class="nav"><button id="prev" aria-label="Recuerdo anterior">←</button><button id="next" aria-label="Siguiente recuerdo">→</button></div></div>
+ <div class="track" id="track" tabindex="0" aria-label="Recuerdos"></div>
+ <p class="pos" id="pos">Desliza para ver más</p>
+</section>
+
+
+
+<section class="band letter">
+ <h2>Tengo algo que decirte</h2>
+ <button class="env" id="env" aria-expanded="false" aria-controls="paper" aria-label="Abrir la carta">
+  <span class="back"></span><span class="flap"></span><span class="front"></span><svg class="seal" viewBox="0 0 100 100"><use href="#sf"/></svg>
+ </button>
+ <p class="hint" id="hint">Toca el sobre para abrirlo</p>
+ <div class="paper" id="paper">
+  <p class="to">Mi pequeña:</p>
+  <p>Desde aquel 9 de marzo de 2019 todo tiene otro ritmo. Contigo aprendí que los mejores planes no necesitan mucho: un pasaje pagado entre los dos, una comida compartida y ganas de conocer un lugar nuevo.</p>
+  <p>Hemos recorrido caminos juntos, literalmente y de los otros. En la universidad hubo desveladas, tareas, exámenes y días pesados, pero nunca los sentí tan grandes porque tú estabas de mi lado, y yo del tuyo. Cada logro tuyo lo celebro como si fuera mío, porque de alguna forma también lo es.</p>
+  <p>Gracias por elegirme todos los días, por tu paciencia, tus risas y tus caras extrañas en la mayoría de las primeras fotos (JAJAJA). Lo que venga después, lo quiero vivir contigo.</p>
+  <p class="sign">Te amo MI PEQUEÑA NAO'</p>
+ </div>
+</section>
+
+<footer class="end">
+ <h2>Así como el girasol siempre busca al sol, yo siempre te voy a buscar a ti.</h2>
+ <p>Gracias por estos años, por cada pasaje, cada receso y cada sueño cumplido. Lo mejor de nuestra historia todavía no lo escribimos, y lo quiero escribir contigo.</p>
+ <div class="field" id="field" aria-hidden="true"></div>
+</footer>
+
+<script>
+{
+// pétalos del girasol (símbolo)
+const pt=document.getElementById('pt');let g='';
+for(let a=0;a<360;a+=30)g+=`<ellipse cx="50" cy="20" rx="9" ry="20" fill="#f5a300" transform="rotate(${a} 50 50)"/>`;
+for(let a=15;a<360;a+=30)g+=`<ellipse cx="50" cy="24" rx="7" ry="17" fill="#ffc21a" transform="rotate(${a} 50 50)"/>`;
+pt.innerHTML=g;
+
+// pétalos cayendo
+const c=document.getElementById('petals'),x=c.getContext('2d');let P=[],W,H;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ P=Array.from({length:Math.max(16,Math.round(W*H/32000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*6+6,a:Math.random()*6.28,v:Math.random()*.5+.25,w:Math.random()*.012+.004,o:Math.random()*.4+.45,c:Math.random()<.5?'#f5a300':'#ffc21a'}));}
+function draw(){x.clearRect(0,0,W,H);
+ for(const p of P){if(!still){p.y+=p.v;p.x+=Math.sin(p.a)*.6;p.a+=p.w;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}}
+  x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=p.o;x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.r*.42,p.r,0,0,6.28);x.fill();
+  x.strokeStyle='rgba(150,80,0,.35)';x.lineWidth=1;x.beginPath();x.moveTo(0,-p.r*.8);x.lineTo(0,p.r*.8);x.stroke();x.restore()}
+ if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(still)draw()});size();draw();
+
+// contador
+const start=new Date(2019,2,9);
+function tick(){const n=new Date();let y=n.getFullYear()-start.getFullYear(),m=n.getMonth()-start.getMonth(),d=n.getDate()-start.getDate();
+ if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ document.getElementById('days').textContent=Math.floor((n-start)/864e5).toLocaleString('es-MX');
+ const v=[[y,'años'],[m,'meses'],[d,'días'],[n.getHours(),'h'],[n.getMinutes(),'min'],[n.getSeconds(),'s']];
+ document.getElementById('chips').innerHTML=v.map(([a,b])=>`<span class="chip">${a} ${b}</span>`).join('')}
+tick();setInterval(tick,1000);
+
+// notas
+const ic={
+ bus:'<svg viewBox="0 0 48 48" fill="none" stroke="#3a220f" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="8" width="30" height="28" rx="5"/><path d="M9 24h30M15 42v-6M33 42v-6"/><circle cx="16" cy="30" r="1.5" fill="#3a220f"/><circle cx="32" cy="30" r="1.5" fill="#3a220f"/></svg>',
+ food:'<svg viewBox="0 0 48 48" fill="none" stroke="#b06d00" stroke-width="2.5" stroke-linecap="round"><path d="M8 26h32a16 16 0 0 1-32 0zM18 8c-2 3 2 5 0 9M26 8c-2 3 2 5 0 9M34 8c-2 3 2 5 0 9"/></svg>',
+ pin:'<svg viewBox="0 0 48 48" fill="none" stroke="#3f6b22" stroke-width="2.5" stroke-linecap="round"><path d="M24 43s13-12 13-23a13 13 0 0 0-26 0c0 11 13 23 13 23z"/><circle cx="24" cy="20" r="5"/></svg>',
+ cap:'<svg viewBox="0 0 48 48" fill="none" stroke="#3a220f" stroke-width="2.5" stroke-linejoin="round"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22M44 18v12"/></svg>'};
+const things=[
+ ['bus','Pasajes compartidos','Contando monedas en los diferentes transportes para llegar a la uni, porque cualquier viaje valía la pena si era contigo.',-2],
+ ['food','Comidas juntos','Las mejores no fueron las más caras, sino las que compartimos sentados en algún rinconcito del Tec.',1.5],
+ ['pin','Lugares nuevos','Cada lugar cercano que no conocía lo fuimos conociendo juntos, y ahora tiene algo de nosotros.',-1],
+ ['cap','La uni, en equipo','Desveladas, tareas y exámenes. Siempre apoyándonos en absolutamente todo, hasta ver lograr cada sueño (yo en el Innova y tú en Nestlé).',2]];
+document.getElementById('notes').innerHTML=things.map(([i,t,p,r])=>`<div class="note" style="--r:${r}deg"><span class="tape"></span>${ic[i]}<h3>${t}</h3><p>${p}</p></div>`).join('');
+
+// carrusel
+const mem=[
+ ['01','Una de nuestras primeras fotos','Con todo y caras raras incluidas.'],
+ ['02','En el Cobach','Solíamos estar juntos todo el receso.'],
+ ['03','Primeras salidas juntos','Siempre iluminando la foto (y a mí).'],
+ ['04','Con cubrebocas','Ni la pandemia pudo esconder lo feliz que era estar juntos.'],
+ ['05','Salidas en pandemia','Con cubrebocas y todo, cualquier salida contigo valía la pena.'],
+ ['06','Bajo los árboles','Conociendo lugares nuevos, de la mano.'],
+ ['07','Juntos en la iglesia','De esas salidas que nos acercaron más: tomados de la mano y también en la fe.'],
+ ['08','Clausura de prepa','Cerraste una etapa con todo, y yo estuve ahí para celebrarte con flores.'],
+ ['09','Primer día siendo Ing.','Tu primer día como universitaria: escuela nueva, retos nuevos y la misma valentía de siempre.'],
+ ['10','Mírate nada más','Toda una profesionista. No sabes lo orgulloso que estoy.'],
+ ['11','Días largos','Cansada, pero con la sonrisa intacta.'],
+ ['12','Tú nunca te rindes','Tus prácticas en Nestlé: días pesados y retos que nadie más vio. Aun así nunca dejaste de dar lo mejor, y llegaste más lejos de lo que imaginabas.']];
+const rot=[-2.5,2,-1.5,2.5,-2,1.5];
+const track=document.getElementById('track');
+track.innerHTML=`<div class="slide first"><div class="pol"><div><svg viewBox="0 0 100 100"><use href="#sf"/></svg><br><time>9 de marzo de 2019</time><h3>Aquí empezó todo</h3><p>El día que nos dijimos que sí. El primer girasol de nuestro campo.</p></div></div></div>`+
+ mem.map(([f,t,p],i)=>`<div class="slide"><div class="pol" style="--r:${rot[i%6]}deg"><span class="tape"></span><img src="img/${f}.jpg" alt="${t}" loading="lazy"><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+const slides=[...track.children],pos=document.getElementById('pos');let cur=0;
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:still?'auto':'smooth',inline:'center',block:'nearest'})}
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);pos.textContent=`${cur+1} de ${slides.length}`}}),{root:track,threshold:.6});
+slides.forEach(s=>io.observe(s));
+
+
+// ===== MÚSICA (YouTube IFrame API) =====
+// Pega aquí el ID del video oficial de "Te regalo" (lo que va después de watch?v= en el link de YouTube)
+const VIDEO_ID='-kKeLwFqnKv7vSLb';
+const intro=document.getElementById('intro'),music=document.getElementById('music'),wrap=document.getElementById('ytwrap');
+let player=null,ready=false,want=false,playing=false;
+function enter(){intro.classList.add('hide');document.body.style.overflow=''}
+document.body.style.overflow='hidden';
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:VIDEO_ID,playerVars:{playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:()=>{ready=true;if(want)startMusic()},
+ onStateChange:e=>{playing=e.data===1;music.textContent=playing?'❚❚':'♪';if(e.data===0){playing=false;music.textContent='♪'}}}})};
+function startMusic(){want=true;wrap.classList.add('on');if(ready){player.unMute();player.setVolume(100);player.playVideo()}}
+document.getElementById('play').addEventListener('click',()=>{startMusic();enter()});
+document.getElementById('skip').addEventListener('click',enter);
+music.addEventListener('click',()=>{if(playing&&ready)player.pauseVideo();else startMusic()});
+// carta
+const env=document.getElementById('env'),paper=document.getElementById('paper'),hint=document.getElementById('hint');
+env.addEventListener('click',()=>{const o=!env.classList.contains('open');env.classList.toggle('open',o);env.setAttribute('aria-expanded',o);
+ paper.classList.toggle('show',o);hint.textContent=o?'Toca otra vez para cerrarlo':'Toca el sobre para abrirlo';
+ if(o)setTimeout(()=>paper.scrollIntoView({behavior:still?'auto':'smooth',block:'center'}),350)});
+
+// campo de girasoles
+const hs=[62,84,70,100,78,92,66,86,74];
+document.getElementById('field').innerHTML=hs.map((h,i)=>`<svg viewBox="0 0 100 260" style="--h:${h}%;--d:${-i*.6}s"><use href="#stem"/></svg>`).join('');
+}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
