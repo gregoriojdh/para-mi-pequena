@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Para mi pequeña</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +145,7 @@ button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
  </div>
 </div>
 <button class="music" id="music" aria-label="Pausar o reproducir nuestra canción">♪</button>
-<div class="yt" id="ytwrap"><div id="yt"></div></div>
+<div class="yt" id="ytwrap"><iframe id="yt" src="https://www.youtube.com/embed/eFWUnHJWwCg?enablejsapi=1&playsinline=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" title="Te regalo - Carla Morrison"></iframe></div>
 
 <header class="hero">
  <div>
@@ -278,7 +278,7 @@ const intro=document.getElementById('intro'),music=document.getElementById('musi
 let player=null,ready=false,want=false,playing=false;
 function enter(){intro.classList.add('hide');document.body.style.overflow=''}
 document.body.style.overflow='hidden';
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:VIDEO_ID,playerVars:{playsinline:1,rel:0,modestbranding:1},
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{
  events:{onReady:()=>{ready=true;if(want)startMusic()},
  onStateChange:e=>{playing=e.data===1;music.textContent=playing?'❚❚':'♪';if(e.data===0){playing=false;music.textContent='♪'}}}})};
 function startMusic(){want=true;wrap.classList.add('on');if(ready){player.unMute();player.setVolume(100);player.playVideo()}}
