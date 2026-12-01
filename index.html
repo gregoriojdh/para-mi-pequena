@@ -150,9 +150,9 @@ button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 <header class="hero">
  <div>
   <div class="fan" aria-hidden="true">
-   <figure><span class="tape"></span><img src="img/06.jpg" alt=""></figure>
-   <figure><span class="tape"></span><img src="img/07.jpg" alt=""></figure>
-   <figure><span class="tape"></span><img src="img/03.jpg" alt=""></figure>
+   <figure><span class="tape"></span><img src="06.jpg" alt=""></figure>
+   <figure><span class="tape"></span><img src="07.jpg" alt=""></figure>
+   <figure><span class="tape"></span><img src="03.jpg" alt=""></figure>
   </div>
   <small>Un álbum solo para ti</small>
   <h1>Mi pequeña</h1>
@@ -262,7 +262,7 @@ const mem=[
 const rot=[-2.5,2,-1.5,2.5,-2,1.5];
 const track=document.getElementById('track');
 track.innerHTML=`<div class="slide first"><div class="pol"><div><svg viewBox="0 0 100 100"><use href="#sf"/></svg><br><time>9 de marzo de 2019</time><h3>Aquí empezó todo</h3><p>El día que nos dijimos que sí. El primer girasol de nuestro campo.</p></div></div></div>`+
- mem.map(([f,t,p],i)=>`<div class="slide"><div class="pol" style="--r:${rot[i%6]}deg"><span class="tape"></span><img src="img/${f}.jpg" alt="${t}" loading="lazy"><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+ mem.map(([f,t,p],i)=>`<div class="slide"><div class="pol" style="--r:${rot[i%6]}deg"><span class="tape"></span><img src="${f}.jpg" alt="${t}" loading="lazy"><h3>${t}</h3><p>${p}</p></div></div>`).join('');
 const slides=[...track.children],pos=document.getElementById('pos');let cur=0;
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:still?'auto':'smooth',inline:'center',block:'nearest'})}
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
@@ -273,7 +273,6 @@ slides.forEach(s=>io.observe(s));
 
 
 // ===== MÚSICA (YouTube IFrame API) =====
-// Pega aquí el ID del video oficial de "Te regalo" (lo que va después de watch?v= en el link de YouTube)
 const VIDEO_ID='-kKeLwFqnKv7vSLb';
 const intro=document.getElementById('intro'),music=document.getElementById('music'),wrap=document.getElementById('ytwrap');
 let player=null,ready=false,want=false,playing=false;
